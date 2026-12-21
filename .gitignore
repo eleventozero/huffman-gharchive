@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+__pycache__/
+
+# Private project notes and local workflow
+/AGENTS.md
+/CONTEXT.md
+/MILESTONES.md
+/FINAL_REPORT.md
+/.automation/
+
+# Raw and generated data
+data/
+*.gz
+*.bin
+*.huf1
+*.part
+*.tmp
+
+# Local configuration
+.env
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,14 @@
+event_type,count
+CommitCommentEvent,195
+DiscussionEvent,79
+ForkEvent,1065
+GollumEvent,99
+IssueCommentEvent,18376
+IssuesEvent,14730
+MemberEvent,358
+PublicEvent,141
+PullRequestEvent,35064
+PullRequestReviewCommentEvent,5436
+PullRequestReviewEvent,7610
+ReleaseEvent,4134
+WatchEvent,7070

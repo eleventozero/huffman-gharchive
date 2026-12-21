@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experimental repository, please cite it as below."
+title: "Entropy-Based Storage Estimates and Actual File Sizes in Huffman-Coded GitHub Event Data"
+type: software
+authors:
+  - family-names: Sauerwald
+    given-names: Christian
+    affiliation: THWS Würzburg-Schweinfurt
+version: 0.1.0
+repository-code: https://github.com/eleventozero/huffman-gharchive
+license: MIT
+license-url: https://opensource.org/license/mit
+abstract: >-
+  Reproducible experiments comparing zero-order empirical byte entropy with
+  actual file sizes from a static canonical Huffman code applied to GH Archive
+  event data. The MIT license applies to original project software; third-party
+  datasets and dependencies remain subject to their own terms and licenses.
+keywords:
+  - information theory
+  - Huffman coding
+  - entropy
+  - reproducible research

@@ -1,0 +1,84 @@
+{
+  "all_checks_passed": true,
+  "artifact_test_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "completed_at_utc": "2026-12-21T09:20:57.432939+00:00",
+    "output_tail": "----------------------------------------------------------------------\nRan 24 tests in 3.903s\n\nOK",
+    "status": "PASSED",
+    "tests_run": 24
+  },
+  "checks": [
+    {
+      "check": "unittest suite",
+      "command": "python -m unittest tests.test_dataset tests.test_huffman tests.test_metrics tests.test_reference -v",
+      "output_tail": "----------------------------------------------------------------------\nRan 20 tests in 3.913s\n\nOK",
+      "passed": true,
+      "status": "PASSED",
+      "tests_run": 20
+    },
+    {
+      "decoded_cmp": true,
+      "decoded_sha256": "9c974865fa510e05c309ff382030ccd8fc3680a92c8f8f1896068143e3057482",
+      "encoded_sha256": "76a9bcf732bf13692d5cc24b0a7301f258d76f7613fb0fbff55bfd32f5f6d314",
+      "entropy_independent": true,
+      "file_size": true,
+      "formula_decomposition": true,
+      "input_sha256": "9c974865fa510e05c309ff382030ccd8fc3680a92c8f8f1896068143e3057482",
+      "measurement": "1KiB",
+      "payload_merge_weight_independent": true,
+      "reference_manifest_id": "gharchive-huf1-confirmed-2026-12-21",
+      "reference_manifest_match": true
+    },
+    {
+      "decoded_cmp": true,
+      "decoded_sha256": "1bcdbc3bdd1a2fd9310b9edbfe2ec769942048a23b7cc74b1b829de6f7ece8b9",
+      "encoded_sha256": "64dec3cf2e5ff906b2b0ce643f06c79e1a53dd2e2e0b5e06204eb8bddc6ca889",
+      "entropy_independent": true,
+      "file_size": true,
+      "formula_decomposition": true,
+      "input_sha256": "1bcdbc3bdd1a2fd9310b9edbfe2ec769942048a23b7cc74b1b829de6f7ece8b9",
+      "measurement": "1MiB",
+      "payload_merge_weight_independent": true,
+      "reference_manifest_id": "gharchive-huf1-confirmed-2026-12-21",
+      "reference_manifest_match": true
+    },
+    {
+      "decoded_cmp": true,
+      "decoded_sha256": "d118aed9d00a7682424f37a35dbac3fdfe0d77cf4aefa9240ab58cd3fc5a5fc4",
+      "encoded_sha256": "4ff300c3feefc7ede59c5462819ca2c712aa781c33f81e152db47b2f87ac761d",
+      "entropy_independent": true,
+      "file_size": true,
+      "formula_decomposition": true,
+      "input_sha256": "d118aed9d00a7682424f37a35dbac3fdfe0d77cf4aefa9240ab58cd3fc5a5fc4",
+      "measurement": "100MiB",
+      "payload_merge_weight_independent": true,
+      "reference_manifest_id": "gharchive-huf1-confirmed-2026-12-21",
+      "reference_manifest_match": true
+    },
+    {
+      "decoded_cmp": true,
+      "decoded_sha256": "7e617073a304b1b0b9bdce941273870deb78c6f05fd236cb5995cfc4ffb78f0d",
+      "encoded_sha256": "f19916bdf089a0fa44f51a21d8de6744dfa3d3aaa1d0fd74f8e694a4b6276a88",
+      "entropy_independent": true,
+      "file_size": true,
+      "formula_decomposition": true,
+      "input_sha256": "7e617073a304b1b0b9bdce941273870deb78c6f05fd236cb5995cfc4ffb78f0d",
+      "measurement": "full_day",
+      "payload_merge_weight_independent": true,
+      "reference_manifest_id": "gharchive-huf1-confirmed-2026-12-21",
+      "reference_manifest_match": true
+    }
+  ],
+  "libraries": {
+    "bitarray": "3.13.0",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "program_revision": "uncommitted source snapshot",
+  "program_sha256": "ed643956b8f0d3a1a3b2c8fa9cd1d02d783121bc9be7b9ff345c630539837a19",
+  "python_version": "3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]",
+  "rounding": "No rounding in stored calculations; display rounding only.",
+  "run_completed_at_utc": "2026-12-21T09:20:49.680226+00:00",
+  "run_started_at_utc": "2026-12-21T09:19:02.728486+00:00"
+}
