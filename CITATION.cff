@@ -6,7 +6,7 @@ authors:
   - family-names: Sauerwald
     given-names: Christian
     affiliation: THWS Würzburg-Schweinfurt
-version: 0.1.0
+version: 0.1.1
 repository-code: https://github.com/eleventozero/huffman-gharchive
 license: MIT
 license-url: https://opensource.org/license/mit

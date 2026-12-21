@@ -2,7 +2,7 @@
 
 **Research question:** To what extent does the entropy-based storage estimate differ from the actual file size after bytewise Huffman coding, using GitHub event data as a case study?
 
-For the 530,645,043-byte GH Archive stream dated 2026-11-07 UTC, the zero-order estimate is 366,617,023.5085572 bytes and the HUF1 file is 368,768,493 bytes. The measured difference is 2,151,469.4914428 bytes (0.5868438598% of the estimate). Coding redundancy accounts for 2,151,201.2414428 bytes; the fixed header adds 268 bytes and final-byte padding adds 0.25 byte. These are measurements of the supplied day archives, not claims about all GitHub events. This repository is artifact version **0.1.0**, prepared for feedback.
+For the 530,645,043-byte GH Archive stream dated 2026-11-07 UTC, the zero-order estimate is 366,617,023.5085572 bytes and the HUF1 file is 368,768,493 bytes. The measured difference is 2,151,469.4914428 bytes (0.5868438598% of the estimate). Coding redundancy accounts for 2,151,201.2414428 bytes; the fixed header adds 268 bytes and final-byte padding adds 0.25 byte. These are measurements of the supplied day archives, not claims about all GitHub events. This repository is artifact version **0.1.1**, prepared for feedback.
 
 The paper is a separate three-page adapted IEEE document. This repository provides its reproducible computational supplement.
 
