@@ -1,8 +1,14 @@
 # Entropy-Based Storage Estimates and Actual File Sizes in Huffman-Coded GitHub Event Data
 
-> **Research question**
+## Research question
 
-**The file was 0.5868% larger than the estimate.** For 7 November 2026 (UTC), the 24 hourly GH Archive files [7] yielded 530,645,043 uncompressed bytes. The entropy estimate fell short by **2,151,469.49 bytes**. Integer codeword lengths accounted for 99.9875% of that difference.
+*To what extent does the entropy-based storage estimate differ
+from the actual file size after bytewise Huffman coding, using
+GitHub event data as a case study?*
+
+**The compressed file was 0.5868% larger than the entropy-based
+estimate.** Coding redundancy accounted for 99.9875% of this
+difference.
 
 ## Why measure this?
 
@@ -19,7 +25,7 @@ An archive operator can count byte frequencies before writing a compressed file.
 
 For the first 1 KiB, the 268-byte header explains 98.63% of the difference. For the full day, the header and padding together account for just 268.25 bytes. These overlapping samples from one day cannot establish a general size threshold.
 
-[Measurements](results/measurements.csv) · [Cost breakdown (PDF)](figures/storage_difference_components.pdf) · [Deviation by size (PDF)](figures/relative_deviation_by_prefix_size.pdf)
+[Measurements](results/measurements.csv)
 
 ## Reproduction
 
@@ -29,7 +35,7 @@ From the repository root on Linux, with Bash, `uv`, Python 3.12 and `cmp` availa
 bash reproduce.sh
 ```
 
-Allow at least 3 GB of free space and network access for dependencies and missing archives. The script prepares the environment, measures entropy with SciPy [9], encodes and decodes with bitarray [10], runs the tests and compares the results with the [reference manifest](reference_manifest.json). It regenerates `results/` and `figures/`. Raw data and binary files stay in the Git-ignored `data/` directory.
+Allow at least 3 GB of free space and network access for dependencies and missing archives. The script prepares the environment, measures entropy with SciPy [9], encodes and decodes with bitarray [10], runs the tests and compares the results with the [reference manifest](reference_manifest.json). It regenerates `results/`. Raw data and binary files stay in the Git-ignored `data/` directory.
 
 ## How the experiment works
 

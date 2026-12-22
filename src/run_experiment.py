@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 import bitarray
-import matplotlib
 import numpy
 import scipy
 
@@ -158,11 +157,11 @@ def main() -> int:
 
     measurement_fields = list(rows[0].keys())
     with (RESULTS / "measurements.csv").open("w", encoding="utf-8", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=measurement_fields)
+        writer = csv.DictWriter(output, fieldnames=measurement_fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     with (RESULTS / "frequencies.csv").open("w", encoding="utf-8", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=["measurement", "byte_value", "count", "probability", "code_length_bits"])
+        writer = csv.DictWriter(output, fieldnames=["measurement", "byte_value", "count", "probability", "code_length_bits"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(frequency_rows)
 
@@ -171,7 +170,7 @@ def main() -> int:
         "run_completed_at_utc": datetime.now(timezone.utc).isoformat(),
         "python_version": sys.version,
         "libraries": {"bitarray": bitarray.__version__, "numpy": numpy.__version__,
-                      "scipy": scipy.__version__, "matplotlib": matplotlib.__version__},
+                      "scipy": scipy.__version__},
         "program_revision": "uncommitted source snapshot",
         "program_sha256": source_fingerprint(),
         "rounding": "No rounding in stored calculations; display rounding only.",

@@ -1,4 +1,4 @@
-"""Check generated tables and figures against the measured CSV source."""
+"""Check generated result tables against the measured CSV source."""
 
 import csv
 import json
@@ -6,7 +6,6 @@ import re
 import unittest
 from pathlib import Path
 
-from PIL import Image, ImageChops
 from src.reference import EXACT_FIELDS, FLOAT_FIELDS, compare_measurement, load_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,24 +31,17 @@ class ResultArtifactTests(unittest.TestCase):
                       for key in (*EXACT_FIELDS, *FLOAT_FIELDS)}
             self.assertEqual(compare_measurement(actual, self.reference["measurements"][measured["measurement"]]), [])
 
+    def test_generated_csv_files_use_lf_only(self) -> None:
+        for path in (ROOT / "results").glob("*.csv"):
+            with self.subTest(path=path.name):
+                self.assertNotIn(b"\\r", path.read_bytes())
+
     def test_validation_records_nonzero_test_count_and_successful_checks(self) -> None:
         self.assertTrue(self.validation["all_checks_passed"])
         test_check = next(item for item in self.validation["checks"] if item["check"] == "unittest suite")
         self.assertEqual(test_check["status"], "PASSED")
         self.assertGreater(test_check["tests_run"], 0)
         self.assertEqual(sum("measurement" in item for item in self.validation["checks"]), 4)
-
-    def test_figures_exist_as_pdf_and_high_resolution_png(self) -> None:
-        for stem in ("storage_difference_components", "relative_deviation_by_prefix_size"):
-            pdf, png = ROOT / "figures" / f"{stem}.pdf", ROOT / "figures" / f"{stem}.png"
-            self.assertGreater(pdf.stat().st_size, 1000)
-            self.assertGreater(png.stat().st_size, 1000)
-            with Image.open(png) as image:
-                self.assertGreaterEqual(image.width, 2000)
-                self.assertGreaterEqual(image.height, 1300)
-                red, green, blue = image.convert("RGB").split()
-                self.assertIsNone(ImageChops.difference(red, green).getbbox())
-                self.assertIsNone(ImageChops.difference(green, blue).getbbox())
 
     def test_readme_references_and_required_documentation_exist(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
