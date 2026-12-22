@@ -49,7 +49,8 @@ class ResultArtifactTests(unittest.TestCase):
         self.assertGreaterEqual(len(references), 8)
         self.assertIn("## AI assistance disclosure", readme)
         citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertNotRegex(citation, r"(?m)^date-released:")
+        self.assertRegex(citation, r"(?m)^version: 1\.0\.0$")
+        self.assertRegex(citation, r"(?m)^date-released: 2026-12-22$")
         for name in ("methodology.md", "file-format.md", "validation.md", "dataset.md"):
             self.assertTrue((ROOT / "docs" / name).is_file())
         self.assertTrue((ROOT / "CITATION.cff").is_file())
