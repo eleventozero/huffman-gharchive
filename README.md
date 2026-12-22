@@ -56,16 +56,16 @@ Relative deviation is $100(F-E)/E$ percent, and storage saving against the input
 
 Four nested prefixes are measured: 1 KiB (1,024 bytes), 1 MiB (1,048,576 bytes), 100 MiB (104,857,600 bytes), and the complete day stream. Each prefix has its own byte histogram and code. The prefixes overlap and are not independent samples. The implementation counts frequencies and encodes in separate streaming passes, decodes each generated file, and checks reconstruction. Runs compare recorded measurements and hashes with [`reference_manifest.json`](reference_manifest.json). The manifest is read-only to the experiment; discrepancies fail validation.
 
-| Prefix | Input $N$ (bytes) | $H_0$ (bits/byte) | $L$ (bits/byte) | Estimate $E$ (bytes) | HUF1 $F$ (bytes) | Deviation (%) |
-|---|---:|---:|---:|---:|---:|---:|
-| 1 KiB | 1,024 | 4.9318 | 4.9551 | 631.2759 | 903 | 43.0436 |
-| 1 MiB | 1,048,576 | 5.5071 | 5.5352 | 721,826.9029 | 725,779 | 0.5475 |
-| 100 MiB | 104,857,600 | 5.5392 | 5.5718 | 72,603,180.3395 | 73,031,184 | 0.5895 |
-| Full day | 530,645,043 | 5.5271 | 5.5595 | 366,617,023.5086 | 368,768,493 | 0.5868 |
+| Input prefix | Estimate $E$ (bytes) | HUF1 file $F$ (bytes) | Deviation (%) |
+|---|---:|---:|---:|
+| 1 KiB | 631.2759 | 903 | 43.0436 |
+| 1 MiB | 721,826.9029 | 725,779 | 0.5475 |
+| 100 MiB | 72,603,180.3395 | 73,031,184 | 0.5895 |
+| Full day | 366,617,023.5086 | 368,768,493 | 0.5868 |
 
 Optional PDF downloads: [storage-difference components](figures/storage_difference_components.pdf) · [relative deviation by prefix size](figures/relative_deviation_by_prefix_size.pdf).
 
-The fixed HUF1 header dominates the difference for 1 KiB. From 1 MiB onward, the deviation is about 0.55–0.59%; for the full day, coding redundancy accounts for nearly all of the 2,151,469.4914-byte difference. These prefixes overlap, so the change across rows is descriptive and does not compare independent samples. Full-precision measurements and checksums remain in `results/`.
+For the full day, the HUF1 file is 0.5868% larger than the entropy estimate and 30.5056% smaller than the original input. Integer codeword lengths account for 99.9875% of the 2,151,469.4914-byte difference, while the fixed header dominates the 1 KiB prefix difference (98.6295%). The prefixes overlap, so the change across rows is descriptive rather than a comparison of independent samples. CSV files in `results/` retain full precision.
 
 ## HUF1 format
 
