@@ -1,23 +1,21 @@
-# Validation
+# Checking the experiment
 
-## Dataset
+A file can decode correctly even when its reported entropy or size is wrong. The experiment checks the input, the calculations and the reconstructed bytes separately.
 
-Four dataset tests verify all 24 gzip integrity reads, compressed and decompressed hashes, direct ordered concatenation, exact size, independent day hash, separate JSON/LF/physical-line counts, the five missing final newlines, event-type totals, and CSV/JSON consistency.
+| Question | Check |
+|---|---|
+| Did joining the files preserve the input? | Compare the byte count and SHA-256 checksum with a second pass over the [hourly archives](dataset.md). |
+| Is the entropy correct? | Compare SciPy’s result with a direct sum using base-two logarithms. |
+| Is the payload length optimal? | Compare the written bit count with the sum of Huffman merge weights. |
+| Does the size calculation match the file? | Compare the [predicted size](methodology.md) with the actual file length, including the header and padding. |
+| Did decoding recover every byte? | Compare the input and output directly with `cmp` and check their SHA-256 checksums. |
 
-## HUF1 and mathematical checks
+## Why add the merge weights?
 
-The unittest suite covers the known AAAB, AABC, AAAA, empty, and all-256-byte examples; deterministic block-size handling; a seeded random input; malformed headers, truncated files, invalid code tables, file-length mismatch and nonzero padding. It checks Kraft's inequality and `H0 <= L < H0 + 1` for nontrivial alphabets, plus size invariance under byte reordering.
+When two groups merge in a Huffman tree, every occurrence in either group needs one more bit. Adding their combined frequencies at each merge counts all payload bits independently of the encoder. For frequencies 13, 7 and 4, the merges cost 11 and 24 bits, giving **35 bits** in total. The one-symbol case uses a separate convention.
 
-Independent checks use Python `math.log2` for H0 and an independent heap-merge-weight sum for B. These are compared with SciPy entropy and the encoded payload. Formula decomposition is compared to direct `F-E`; encoded bit counts and actual stat sizes are exact integers. Each generated file is decoded, SHA-256 checked, and compared with `cmp`.
+## Can another run reproduce the results?
 
-## Measured validation
+Each run compares its measurements and hashes with the [reference manifest](../reference_manifest.json). The manifest provides expected values for comparison and remains unchanged. Tests also cover empty inputs, malformed files, block boundaries and input and output paths that refer to the same file.
 
-`results/validation.json` records Python and library versions, run times, program-source fingerprint, test outcome, exact input/encoded/decoded hashes, and per-measurement independent checks. `all_checks_passed` is true only when the recorded test and measurement checks all pass. Numerical fields are stored without presentation rounding.
-
-Every run compares the four measurements against the confirmed root-level `reference_manifest.json`. Byte counts and hashes are exact comparisons; floating-point values allow 1e-12 relative and absolute tolerance. The runner fails on drift and has no code path that writes to the manifest. Tests check all four recorded rows and verify that comparisons leave the manifest bytes unchanged.
-
-Input/output alias tests cover identical paths, symlink aliases, and hard links for both encoding and decoding. The 13/7/4 frequency case independently verifies B=35 bits, P=5 bits, and F=273 bytes.
-
-## Known dataset irregularity
-
-Five hourly archives lack a final LF. Per-hour record counts remain the source of JSON object totals; the combined byte stream deliberately contains no inserted boundary delimiters. This is documented in `docs/dataset.md` and the hourly results.
+[Run the experiment](../README.md#reproduction) · [Validation results](../results/validation.json) · [Test cases](../tests/)

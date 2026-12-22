@@ -1,29 +1,39 @@
-# Methodology
+# From byte frequencies to file size
 
-## Scope and estimand
+## Why encode four inputs?
 
-The research question compares the empirical zero-order entropy estimate with the complete byte size of a deliberately specified static bytewise Huffman file. The estimand is a property of the supplied 2026-11-07 GH Archive hourly files and this HUF1 design. No claim is made about other days or the completeness of all worldwide GitHub events.
+A fixed header can dominate a short file. To measure its effect, the experiment encodes the first 1 KiB, 1 MiB and 100 MiB of the [day stream](dataset.md), then the entire day. Each input gets its own code. The samples overlap and their byte frequencies differ, so size alone cannot explain changes in the results.
 
-## Input and samples
+## What do the byte counts predict?
 
-All 24 hourly gzip archives are independently integrity-read, hashed in compressed form, then streamed in hour order. Their decompressed bytes are appended without separators and without JSON reserialization. The total stream is 530,645,043 bytes. Four prefixes are measured: 1,024, 1,048,576, 104,857,600, and 530,645,043 bytes. These prefixes overlap, so they are not independent samples. Every prefix gets its own byte histogram and Huffman code.
+The first pass counts each byte value $i$. If it occurs $f_i$ times in $N$ bytes, its observed probability is $p_i=f_i/N$. Halving a probability adds one bit of information. The weighted average gives the zero-order entropy $H_0$ in bits per input byte.
 
-For each hour, the validation script counts LF bytes and physical records separately. A physical record is an LF-terminated segment plus a final nonempty unterminated segment if present. JSON decoding and event-type counting are performed per hourly archive so missing boundary newlines cannot merge records for validation purposes.
+$$
+H_0 = \sum_{i:f_i>0} p_i \log_2(1/p_i), \qquad E = \frac{N H_0}{8}
+$$
 
-## Coding and accounting
+Dividing by eight converts the estimated total to bytes. This lower bound applies to the average length of a prefix code with one fixed codeword per byte value. A compressor that exploits byte order can beat this estimate.
 
-The encoder first streams a histogram using NumPy byte counts. A deterministic Huffman tree is built from positive byte frequencies; canonical codes are ordered by length then byte value. The encoder streams the input a second time and uses `bitarray` to pack MSB-first payload bits across block boundaries. It hashes both passes and rejects an input that changes between them. The decoder reads only HUF1, streams payload blocks, uses the declared original size, checks padding/file length and reconstructs bytes.
+## What does the encoder write?
 
-SciPy computes the Shannon entropy in base two. A separate test implementation in Python's `math` recomputes entropy, and an independent `heapq` sum of Huffman merge weights recomputes the optimal payload length. The measured file size is checked against the formula and against its actual stat size. A direct `cmp` verifies each reconstruction.
+The second pass replaces each byte with its Huffman codeword. A codeword of length $\ell_i$ contributes that many bits each time it occurs. The payload contains $B$ bits, with mean length $L$ and coding redundancy $R$ in bits per input byte.
 
-Each new measurement is also compared with the confirmed, read-only `reference_manifest.json`: integer counts and SHA-256 digests must match exactly, while floating-point quantities use a 1e-12 relative/absolute tolerance. A mismatch fails the run. Experiment code only reads this manifest and never updates it.
+$$
+B=\sum_i f_i\ell_i, \qquad L=B/N, \qquad R=L-H_0
+$$
 
-The entropy estimate is `E=N H0/8`. For HUF1, `F=268+ceil(B/8)`, with padding `P=(-B) mod 8`. The difference is decomposed into `N(L-H0)/8 + 268 + P/8`. Values remain unrounded in the data files. Relative deviation is undefined when `E=0`; input saving is undefined when `N=0`.
+For at least two distinct values, $0\le R<1$. Tie-breaking can change the encoded bytes but preserves the optimal payload length and thus the HUF1 file size.
 
-## Hypotheses and interpretation
+## Where does the difference come from?
 
-Small files are expected to be dominated by fixed metadata. At larger sizes, the coding redundancy is expected to dominate. These are hypotheses, not assumptions in the calculations. Because each prefix has a different byte distribution, changes in redundancy cannot be attributed to sample size alone. The code-length excess for an optimal binary Huffman code is bounded by one bit per input symbol for a nontrivial alphabet.
+[HUF1](file-format.md) adds a 268-byte header and $P=(-B)\bmod 8$ padding bits. The measured file length $F$ must satisfy
 
-## Reproducibility
+$$
+F=268+\frac{B+P}{8}, \qquad F-E=\frac{NR}{8}+268+\frac{P}{8}.
+$$
 
-`bash reproduce.sh` creates/reuses the Python environment, acquires or validates the 24 archives, runs unittest, produces all four HUF1 files and reconstructions, writes CSV/JSON result tables, and generates PDF/PNG figures. Data and generated binary payloads are contained under ignored `data/`; no event payload is committed.
+The first term of the difference is already part of the payload. For the full day, coding redundancy contributed 2,151,201.24 bytes, metadata 268 bytes and padding two bits.
+
+Relative deviation uses the estimate as its baseline, $100(F-E)/E$ percent. Storage savings use the input size, $100(1-F/N)$ percent. A zero denominator makes the corresponding percentage undefined.
+
+[Byte counts and code lengths](../results/frequencies.csv) · [Measurements](../results/measurements.csv)
